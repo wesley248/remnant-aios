@@ -1421,6 +1421,18 @@ export default {
       );
     }
 
+    // MCP endpoint — auth is optional (Claude.ai proxy may not forward headers)
+    // When auth is provided, we log the user; when absent, we allow anonymous access.
+    if (url.pathname === "/mcp" || url.pathname === "/") {
+      if (
+        request.method === "POST" ||
+        request.method === "GET" ||
+        request.method === "DELETE"
+      ) {
+        return corsResponse(await handleMcp(request, env));
+      }
+    }
+
     // All other routes require authentication
     const user = authenticate(request, env);
     if (!user) {
@@ -1440,33 +1452,6 @@ export default {
           }
         )
       );
-    }
-
-    // MCP endpoint at /mcp (primary) and / (fallback for clients that use root)
-    if (url.pathname === "/mcp" || url.pathname === "/") {
-      // POST = JSON-RPC message, GET = SSE stream, DELETE = session close
-      if (
-        request.method === "POST" ||
-        request.method === "GET" ||
-        request.method === "DELETE"
-      ) {
-        return corsResponse(await handleMcp(request, env));
-      }
-
-      // GET on root without SSE Accept header — return info page
-      if (request.method === "GET" && url.pathname === "/") {
-        return corsResponse(
-          new Response(
-            JSON.stringify({
-              name: "Remnant AIOS MCP Server",
-              version: "1.0.0",
-              mcp_endpoint: `${url.origin}/mcp`,
-              authenticated_as: user,
-            }),
-            { headers: { "Content-Type": "application/json" } }
-          )
-        );
-      }
     }
 
     return corsResponse(new Response("Not Found", { status: 404 }));
