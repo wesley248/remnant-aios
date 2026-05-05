@@ -1,0 +1,11 @@
+{
+  "name": "remnant-aios",
+  "version": "1.0.0",
+  "description": "Remnant Advisory Agentic Operating System — 6 AI agents for SA financial advisory. Replaces 80-120 hours/month of manual work. Compresses new business pipeline from 4-6 weeks to 5-8 days. Full FAIS/FICA/POPIA/TCF compliance.",
+  "author": {
+    "name": "AI District",
+    "url": "https://aidistrict.com"
+  },
+  "homepage": "https://github.com/wesley248/remnant-aios",
+  "keywords": ["financial-advisory", "south-africa", "compliance", "fica", "fais", "popia", "tcf", "meeting-intelligence", "agents", "aios"]
+}

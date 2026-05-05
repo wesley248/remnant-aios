@@ -1,6 +1,36 @@
 # Remnant Advisory — Agentic Operating System (AIOS)
 
-An MCP (Model Context Protocol) server powering AI agents for Remnant Advisory, a South African financial advisory practice. Built on Cloudflare Workers.
+A Claude Code plugin + MCP server powering 6 AI agents for Remnant Advisory, a South African financial advisory practice.
+
+## Quick Install (Claude Code Plugin)
+
+```bash
+git clone https://github.com/wesley248/remnant-aios.git
+cd remnant-aios
+bash install.sh
+```
+
+Then in Claude Code:
+```
+/plugin install remnant-aios@local-desktop-app-uploads
+/setup-remnant-aios
+```
+
+## Plugin Skills (Slash Commands)
+
+| Skill | Command | What It Does |
+|-------|---------|-------------|
+| Meeting Intelligence | `/meeting-intelligence` | Fathom transcript → action items + compliance flags |
+| FICA Compliance | `/fica-compliance-checker` | Document checklist + compliant client emails |
+| Pipeline Tracker | `/pipeline-tracker` | Track quote-to-policy progress |
+| Application Forms | `/application-form-agent` | Pre-fill insurer forms from client data |
+| Portfolio Summary | `/portfolio-summary` | Compile review-ready portfolio reports |
+| Client Comms | `/client-comms` | Generate lifecycle communications |
+| Setup | `/setup-remnant-aios` | First-run onboarding and routing |
+
+## MCP Server (Enhanced Persistence)
+
+Also deployed as an MCP server on Cloudflare Workers for persistent data storage.
 
 ## What This Does
 
@@ -85,16 +115,35 @@ Add to your Claude Desktop MCP config:
 
 ```
 Claude Desktop / Claude Code
-        ↓ MCP Protocol
-┌─────────────────────────────────────┐
-│  Remnant AIOS MCP Server            │
-│  (Cloudflare Worker)                │
-├─────────────────────────────────────┤
-│  11 Prompts (6 agents + 5 AIOS)    │
-│  6 Tools (meeting, FICA, pipeline)  │
-├─────────────────────────────────────┤
-│  Cloudflare KV (persistence)        │
-└─────────────────────────────────────┘
+        │
+        ├── Plugin (skills as SKILL.md files)
+        │   └── /meeting-intelligence, /fica-compliance-checker, etc.
+        │
+        └── MCP Server (Cloudflare Workers)
+            ├── 11 Prompts (6 agents + 5 AIOS onboarding)
+            ├── 6 Tools (process_meeting, check_fica_status, etc.)
+            └── Cloudflare KV (persistent storage)
+```
+
+## Repo Structure
+
+```
+remnant-aios/
+├── .claude-plugin/marketplace.json    # Marketplace manifest
+├── remnant-aios/                      # Plugin directory
+│   ├── .claude-plugin/plugin.json     # Plugin manifest
+│   ├── skills/                        # Skills (SKILL.md files)
+│   │   ├── meeting-intelligence/
+│   │   ├── fica-compliance-checker/
+│   │   ├── pipeline-tracker/
+│   │   ├── application-form-agent/
+│   │   ├── portfolio-summary/
+│   │   ├── client-comms/
+│   │   └── setup-remnant-aios/
+│   └── memory/                        # Persistent client context
+├── src/index.ts                       # MCP server (Cloudflare Worker)
+├── install.sh                         # Plugin installer
+└── wireframe-visual.html              # Interactive wireframe
 ```
 
 ## Wireframe

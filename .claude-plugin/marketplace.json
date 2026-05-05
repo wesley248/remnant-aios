@@ -1,0 +1,18 @@
+{
+  "name": "remnant-aios-plugin",
+  "version": "1.0.0",
+  "description": "Remnant Advisory AIOS — 6 AI agents for South African financial advisory practices (Meeting Intelligence, FICA Compliance, Pipeline, Application Forms, Portfolio Summary, Client Comms).",
+  "owner": {
+    "name": "Wesley Longueira",
+    "email": "wesley@thevirtualedge.com",
+    "url": "https://thevirtualedge.com"
+  },
+  "plugins": [
+    {
+      "name": "remnant-aios",
+      "version": "1.0.0",
+      "description": "Remnant Advisory Agentic Operating System — 6 AI agents replacing 80-120 hours/month of manual advisory work, with full SA regulatory compliance (FAIS, FICA, POPIA, TCF).",
+      "source": "./remnant-aios"
+    }
+  ]
+}
