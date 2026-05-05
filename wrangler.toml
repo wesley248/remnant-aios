@@ -1,0 +1,24 @@
+name = "remnant-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# KV namespace for storing assessment results
+# Run: npx wrangler kv namespace create ASSESSMENT_RESULTS
+# Then paste the resulting ID below
+[[kv_namespaces]]
+binding = "ASSESSMENT_RESULTS"
+id = "1bcd6b0906e04b068b62d65de1834c96"
+preview_id = "83e117a56d4640c98d164101464c9a6a"
+
+[vars]
+# These are non-secret defaults — override in wrangler secret for prod
+WORKER_ENV = "production"
+
+# Authentication tokens are set as SECRETS (never in wrangler.toml):
+# npx wrangler secret put BEARER_TOKEN
+# Use one shared token for v1, or individual tokens per user below:
+# npx wrangler secret put TOKEN_COEN
+# npx wrangler secret put TOKEN_DYLAN
+# npx wrangler secret put TOKEN_RUFUS
+# npx wrangler secret put TOKEN_KHANYISILE
